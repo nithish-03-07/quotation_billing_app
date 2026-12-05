@@ -3,10 +3,92 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-       <meta name="description" content="Create offline quotations, customize your company logo, save data locally, and download or share professional PDFs. Free, easy, no watermarks."> 
-    <title>BillCraft - Quotation & Billing Web App</title>
-    
-    <!-- Tailwind CSS -->
+
+    <!-- ===== SEO: core ===== -->
+    <title>Free Quotation &amp; GST Invoice Maker – Download PDF | BillCraft</title>
+    <meta name="description" content="Free quotation and GST invoice maker. Add your logo, custom measurement columns and rates, save bills on your device, and download or WhatsApp PDFs. No sign-up, no watermark.">
+    <link rel="canonical" href="https://quotation-billing-app.vercel.app/">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="theme-color" content="#4338ca">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f46e5'/%3E%3Cpath d='M20 14h24v36l-4-3-4 3-4-3-4 3-4-3-4 3z' fill='white'/%3E%3Cpath d='M25 24h14M25 31h14M25 38h9' stroke='%234f46e5' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+
+    <!-- ===== SEO: social sharing (Open Graph / Twitter) ===== -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BillCraft">
+    <meta property="og:url" content="https://quotation-billing-app.vercel.app/">
+    <meta property="og:title" content="BillCraft – Free Quotation &amp; GST Invoice Maker">
+    <meta property="og:description" content="Make quotations, estimates and GST invoices in your browser. Add your logo, save bills on your device and share PDFs on WhatsApp. No sign-up, no watermark.">
+    <meta property="og:locale" content="en_IN">
+    <!-- Add a 1200×630 image to your project root, then uncomment these two lines:
+    <meta property="og:image" content="https://quotation-billing-app.vercel.app/og-image.png">
+    <meta name="twitter:image" content="https://quotation-billing-app.vercel.app/og-image.png">
+    -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="BillCraft – Free Quotation &amp; GST Invoice Maker">
+    <meta name="twitter:description" content="Make quotations and GST invoices in your browser and share PDFs on WhatsApp. No sign-up, no watermark.">
+
+    <!-- ===== SEO: structured data ===== -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "BillCraft",
+      "url": "https://quotation-billing-app.vercel.app/",
+      "description": "Free browser-based quotation, estimate and GST invoice maker with custom measurement columns, local saving and PDF / WhatsApp sharing.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "en-IN",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+      "featureList": [
+        "Quotations, estimates, bills and GST tax invoices",
+        "Company logo and signature on every document",
+        "Custom measurement columns (sq.ft, cu.ft, litres, pieces and your own units)",
+        "Multiple item tables with per-table subtotals",
+        "GST, discount and delivery charges",
+        "Amount in words in Indian numbering",
+        "PDF download without watermark",
+        "Share PDF on WhatsApp",
+        "Bills saved locally in your browser"
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is BillCraft free to use?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. BillCraft is free, needs no sign-up, and the PDFs it creates have no watermark." }
+        },
+        {
+          "@type": "Question",
+          "name": "Where are my bills and company details stored?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Everything is saved in your browser's local storage on the device you are using. Nothing is uploaded to a server. Clearing your browser data removes saved bills, and they do not sync between devices." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I make a GST tax invoice?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Choose Tax Invoice as the document type, add your GSTIN in your company profile and the customer's GSTIN on the bill, and enter the GST rate. GST is calculated on the subtotal after any discount." }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I send a quotation on WhatsApp?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Tap the WhatsApp button. On most phones the share sheet opens with the PDF attached. On desktop browsers the PDF downloads and WhatsApp opens with a ready message, so you only need to attach the file." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I bill by square feet, litres or my own units?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Turn on square feet, cubic feet, litres or quantity columns, set a rate for each, or add your own custom column such as kg or hours. Each row's cost is calculated as measurement multiplied by rate, and you can override any cost by hand." }
+        }
+      ]
+    }
+    </script>
+
+    <!-- Tailwind CSS (CDN build: fine for prototyping; see notes about a production build) -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -33,8 +115,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- html2pdf Library -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <!-- html2pdf Library: deferred so it no longer blocks the first paint -->
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
     <style>
         body {
@@ -96,56 +178,66 @@
             }
         }
         /* Auto-growing wrapped text fields */
-textarea.auto-grow {
-    resize: none;
-    overflow: hidden;
-    display: block;
-    white-space: pre-wrap;
-    word-break: break-word;
-    overflow-wrap: anywhere;
-    line-height: 1.4;
-}
+        textarea.auto-grow {
+            resize: none;
+            overflow: hidden;
+            display: block;
+            white-space: pre-wrap;
+            word-break: break-word;
+            overflow-wrap: anywhere;
+            line-height: 1.4;
+        }
+
+        /* FAQ disclosure arrow */
+        details.faq summary::-webkit-details-marker { display: none; }
+        details.faq[open] .faq-chevron { transform: rotate(180deg); }
     </style>
 </head>
 <body class="h-full text-slate-800 flex flex-col md:flex-row antialiased">
 
+    <noscript>
+        <div style="padding:16px;background:#fef3c7;color:#92400e;font-size:14px;text-align:center;">
+            BillCraft is a free quotation and GST invoice maker that runs in your browser. Please enable JavaScript to create quotations and download PDFs.
+        </div>
+    </noscript>
+
     <!-- Mobile Top Header -->
     <header class="no-print md:hidden bg-indigo-700 text-white p-4 flex items-center justify-between sticky top-0 z-30 shadow-md">
         <div class="flex items-center space-x-2">
-            <i class="fa-solid me-2 fa-file-invoice-dollar text-xl text-indigo-200"></i>
+            <i class="fa-solid me-2 fa-file-invoice-dollar text-xl text-indigo-200" aria-hidden="true"></i>
             <span class="font-bold text-lg tracking-wide">BillCraft</span>
         </div>
-        <button id="mobile-menu-btn" onclick="toggleMobileNav()" class="p-2 text-white hover:bg-indigo-600 rounded-lg focus:outline-none">
-            <i class="fa-solid fa-bars text-xl"></i>
+        <button id="mobile-menu-btn" onclick="toggleMobileNav()" aria-label="Open menu" aria-controls="sidebar-nav" aria-expanded="false" class="p-2 text-white hover:bg-indigo-600 rounded-lg focus:outline-none">
+            <i class="fa-solid fa-bars text-xl" aria-hidden="true"></i>
         </button>
     </header>
 
     <!-- Sidebar Navigation -->
     <aside id="sidebar-nav" class="no-print w-full md:w-64 bg-slate-900 text-slate-300 flex-shrink-0 hidden md:flex flex-col justify-between fixed md:relative z-20 h-screen transition-all duration-300">
         <div>
-            <!-- Logo Section -->
+            <!-- Logo Section (not a heading: the page's single H1 lives in the main content) -->
             <div class="p-5 flex items-center space-x-3 border-b border-slate-800">
                 <div class="bg-indigo-600 text-white p-2.5 rounded-xl shadow-lg">
-                    <i class="fa-solid fa-receipt text-xl"></i>
+                    <i class="fa-solid fa-receipt text-xl" aria-hidden="true"></i>
                 </div>
                 <div>
-                    <h1 class="font-bold text-lg text-white leading-none">BillCraft</h1>
+                    <p class="font-bold text-lg text-white leading-none">BillCraft</p>
                     <span class="text-xs text-indigo-400 font-medium">Pro Billing & Quotation</span>
                 </div>
             </div>
 
             <!-- Navigation Links -->
-            <nav class="p-4 space-y-1">
+            <nav class="p-4 space-y-1" aria-label="Main">
                 <button onclick="switchTab('billing')" id="nav-billing" class="nav-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl font-medium transition-all text-white bg-indigo-600 shadow-sm">
-                    <i class="fa-solid fa-plus-circle text-lg w-6"></i>
+                    <i class="fa-solid fa-plus-circle text-lg w-6" aria-hidden="true"></i>
                     <span>Create Bill / Quote</span>
                 </button>
                 <button onclick="switchTab('history')" id="nav-history" class="nav-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl font-medium text-slate-400 hover:text-white hover:bg-slate-800 transition-all">
-                    <i class="fa-solid fa-clock-rotate-left text-lg w-6"></i>
+                    <i class="fa-solid fa-clock-rotate-left text-lg w-6" aria-hidden="true"></i>
                     <span>Saved Bills History</span>
                 </button>
                 <button onclick="switchTab('company')" id="nav-company" class="nav-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl font-medium text-slate-400 hover:text-white hover:bg-slate-800 transition-all">
-                    <i class="fa-solid fa-building text-lg w-6"></i>
+                    <i class="fa-solid fa-building text-lg w-6" aria-hidden="true"></i>
                     <span>My Company Details</span>
                 </button>
             </nav>
@@ -153,8 +245,8 @@ textarea.auto-grow {
 
         <!-- Sidebar Footer -->
         <div class="p-4 border-t border-slate-800 text-xs text-slate-500 text-center">
-            <p>BillCraft v2.5 • Offline Ready</p>
-            <p class="mt-1">All data saved locally</p>
+            <p>BillCraft v2.5 • No sign-up</p>
+            <p class="mt-1">All data saved on this device</p>
         </div>
     </aside>
 
@@ -162,9 +254,9 @@ textarea.auto-grow {
     <main class="flex-1 overflow-y-auto h-screen bg-slate-50 relative custom-scrollbar">
 
         <!-- Toast Notification Box -->
-        <div id="toast" class="fixed top-5 right-5 z-50 transform transition-all duration-300 translate-y-[-100px] opacity-0 pointer-events-none">
+        <div id="toast" role="status" aria-live="polite" class="fixed top-5 right-5 z-50 transform transition-all duration-300 translate-y-[-100px] opacity-0 pointer-events-none">
             <div id="toast-body" class="bg-slate-900 text-white px-5 py-3.5 rounded-xl shadow-2xl flex items-center space-x-3 text-sm font-medium border border-slate-700">
-                <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
+                <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 text-lg" aria-hidden="true"></i>
                 <span id="toast-message">Notification message</span>
             </div>
         </div>
@@ -180,37 +272,37 @@ textarea.auto-grow {
                 <!-- Basic Business Info -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div class="md:col-span-2">
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">Company / Business Name <span class="text-rose-500">*</span></label>
+                        <label for="comp-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">Company / Business Name <span class="text-rose-500">*</span></label>
                         <input type="text" id="comp-name" required placeholder="e.g. Apex Engineering & Interiors" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition text-sm">
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">Owner / Contact Person</label>
+                        <label for="comp-owner" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">Owner / Contact Person</label>
                         <input type="text" id="comp-owner" placeholder="e.g. Rahul Sharma" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition text-sm">
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">Title Before Name</label>
+                        <label for="comp-owner-title" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">Title Before Name</label>
                         <input type="text" id="comp-owner-title" placeholder="e.g. Proprietor, Sales Executive, Owner" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition text-sm">
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">Phone / Mobile Number</label>
+                        <label for="comp-phone" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">Phone / Mobile Number</label>
                         <input type="tel" id="comp-phone" placeholder="e.g. +91 98765 43210" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition text-sm">
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">Email Address</label>
+                        <label for="comp-email" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">Email Address</label>
                         <input type="email" id="comp-email" placeholder="e.g. contact@apexengineering.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition text-sm">
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">GSTIN / Tax ID Number</label>
+                        <label for="comp-gst" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">GSTIN / Tax ID Number</label>
                         <input type="text" id="comp-gst" placeholder="e.g. 22AAAAA0000A1Z5" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition text-sm uppercase">
                     </div>
 
                     <div class="md:col-span-2">
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">Business Address</label>
+                        <label for="comp-address" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">Business Address</label>
                         <textarea id="comp-address" rows="3" placeholder="Street Address, City, State, Pincode" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition text-sm"></textarea>
                     </div>
                 </div>
@@ -220,15 +312,15 @@ textarea.auto-grow {
                 <!-- Payment Details -->
                 <div>
                     <h3 class="text-base font-semibold text-slate-900 mb-4 flex items-center">
-                        <i class="fa-solid fa-wallet text-indigo-600 me-2"></i> Payment Information
+                        <i class="fa-solid fa-wallet text-indigo-600 me-2" aria-hidden="true"></i> Payment Information
                     </h3>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
-                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">UPI ID (VPA)</label>
+                            <label for="comp-upi" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">UPI ID (VPA)</label>
                             <input type="text" id="comp-upi" placeholder="e.g. business@upi" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition text-sm">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">Bank Details / Payment Terms</label>
+                            <label for="comp-bank" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">Bank Details / Payment Terms</label>
                             <input type="text" id="comp-bank" placeholder="e.g. HDFC Bank, A/C: 501000123456, IFSC: HDFC000123" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition text-sm">
                         </div>
                     </div>
@@ -236,36 +328,50 @@ textarea.auto-grow {
 
                 <hr class="border-slate-100">
 
-                <!-- Brand Logos/Signatures -->
+                <!-- Brand Logos/Signatures: upload from device OR paste a link -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">Company Logo (Image URL)</label>
-                        <input type="url" id="comp-logo" placeholder="https://example.com/logo.png" onchange="previewImage('comp-logo', 'logo-preview')" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition text-sm">
-                        <div class="mt-3 flex items-center space-x-3">
-                            <div class="w-16 h-16 border rounded-lg overflow-hidden bg-slate-50 flex items-center justify-center text-slate-400">
-                                <img id="logo-preview" src="" alt="" class="w-full h-full object-contain hidden">
-                                <i id="logo-placeholder" class="fa-solid fa-image text-2xl"></i>
+                        <span class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">Company Logo</span>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-16 h-16 border rounded-lg overflow-hidden bg-slate-50 flex items-center justify-center text-slate-400 flex-shrink-0">
+                                <img id="logo-preview" alt="Company logo preview" class="w-full h-full object-contain hidden">
+                                <i id="logo-placeholder" class="fa-solid fa-image text-2xl" aria-hidden="true"></i>
                             </div>
-                            <span class="text-xs text-slate-500">Provide a direct web link to your PNG/JPG logo.</span>
+                            <div class="space-y-1.5">
+                                <label class="inline-flex items-center px-3 py-2 text-xs font-semibold rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 cursor-pointer transition">
+                                    <i class="fa-solid fa-upload me-1.5" aria-hidden="true"></i> Upload logo
+                                    <input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="hidden" onchange="uploadImage(this, 'comp-logo', 'logo-preview')">
+                                </label>
+                                <button type="button" onclick="clearImage('comp-logo', 'logo-preview')" class="block text-xs text-slate-500 hover:text-rose-600">Remove</button>
+                            </div>
                         </div>
+                        <label for="comp-logo" class="block text-xs text-slate-500 mt-3 mb-1">…or paste an image link</label>
+                        <input type="text" id="comp-logo" inputmode="url" placeholder="https://example.com/logo.png" onchange="previewImage('comp-logo', 'logo-preview')" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition text-sm">
                     </div>
 
                     <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">Authorized Signature (Image URL)</label>
-                        <input type="url" id="comp-sign" placeholder="https://example.com/signature.png" onchange="previewImage('comp-sign', 'sign-preview')" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition text-sm">
-                        <div class="mt-3 flex items-center space-x-3">
-                            <div class="w-24 h-12 border rounded-lg overflow-hidden bg-slate-50 flex items-center justify-center text-slate-400">
-                                <img id="sign-preview" src="" alt="" class="w-full h-full object-contain hidden">
-                                <i id="sign-placeholder" class="fa-solid fa-signature text-xl"></i>
+                        <span class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">Authorized Signature</span>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-24 h-12 border rounded-lg overflow-hidden bg-slate-50 flex items-center justify-center text-slate-400 flex-shrink-0">
+                                <img id="sign-preview" alt="Signature preview" class="w-full h-full object-contain hidden">
+                                <i id="sign-placeholder" class="fa-solid fa-signature text-xl" aria-hidden="true"></i>
                             </div>
-                            <span class="text-xs text-slate-500">Optional signature image for invoice bottom footer.</span>
+                            <div class="space-y-1.5">
+                                <label class="inline-flex items-center px-3 py-2 text-xs font-semibold rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 cursor-pointer transition">
+                                    <i class="fa-solid fa-upload me-1.5" aria-hidden="true"></i> Upload signature
+                                    <input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="hidden" onchange="uploadImage(this, 'comp-sign', 'sign-preview')">
+                                </label>
+                                <button type="button" onclick="clearImage('comp-sign', 'sign-preview')" class="block text-xs text-slate-500 hover:text-rose-600">Remove</button>
+                            </div>
                         </div>
+                        <label for="comp-sign" class="block text-xs text-slate-500 mt-3 mb-1">…or paste an image link (optional)</label>
+                        <input type="text" id="comp-sign" inputmode="url" placeholder="https://example.com/signature.png" onchange="previewImage('comp-sign', 'sign-preview')" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition text-sm">
                     </div>
                 </div>
 
                 <div class="pt-4 flex justify-end">
                     <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-6 py-3 rounded-xl shadow-lg shadow-indigo-200 transition-all flex items-center space-x-2">
-                        <i class="fa-solid fa-floppy-disk"></i>
+                        <i class="fa-solid fa-floppy-disk" aria-hidden="true"></i>
                         <span>Save Business Profile</span>
                     </button>
                 </div>
@@ -274,6 +380,12 @@ textarea.auto-grow {
 
         <!-- TAB 2: QUOTATION & BILLING GENERATOR PAGE -->
         <section id="tab-billing" class="tab-content p-4 md:p-8 max-w-7xl mx-auto">
+
+            <!-- Product intro: the page's single H1 (visible, crawlable, excluded from the PDF) -->
+            <div class="no-print mb-6">
+                <h1 class="text-2xl md:text-3xl font-bold text-slate-900 tracking-tight">Free Quotation &amp; GST Invoice Maker</h1>
+                <p class="text-slate-500 text-sm mt-1.5 max-w-3xl">Create quotations, estimates and tax invoices with your logo, custom measurement columns and automatic totals. Download a PDF or share it on WhatsApp. No sign-up, no watermark, and your bills stay on your device.</p>
+            </div>
             
             <!-- Action Toolbar Header -->
             <div class="no-print bg-white p-4 rounded-2xl shadow-sm border border-slate-200/80 mb-6 flex flex-col md:flex-row items-center justify-between gap-4">
@@ -286,16 +398,16 @@ textarea.auto-grow {
                 
                 <div class="flex flex-wrap items-center gap-2.5 w-full md:w-auto">
                     <button onclick="resetBillForm()" class="px-3.5 py-2 text-xs font-semibold rounded-xl border border-slate-300 text-slate-600 hover:bg-slate-50 transition">
-                        <i class="fa-solid fa-rotate-left me-1"></i> Clear
+                        <i class="fa-solid fa-rotate-left me-1" aria-hidden="true"></i> Clear
                     </button>
                     <button onclick="saveCurrentBill()" class="px-4 py-2 text-xs font-semibold rounded-xl bg-slate-800 hover:bg-slate-900 text-white shadow transition">
-                        <i class="fa-solid fa-bookmark me-1"></i> Save Draft
+                        <i class="fa-solid fa-bookmark me-1" aria-hidden="true"></i> Save Draft
                     </button>
                     <button onclick="shareWhatsApp()" class="px-4 py-2 text-xs font-semibold rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white shadow transition flex items-center">
-                        <i class="fa-brands fa-whatsapp text-sm me-1.5"></i> WhatsApp
+                        <i class="fa-brands fa-whatsapp text-sm me-1.5" aria-hidden="true"></i> WhatsApp
                     </button>
                     <button onclick="generatePDF()" class="px-4 py-2 text-xs font-semibold rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg shadow-indigo-100 transition flex items-center">
-                        <i class="fa-solid fa-file-pdf me-1.5"></i> Download PDF
+                        <i class="fa-solid fa-file-pdf me-1.5" aria-hidden="true"></i> Download PDF
                     </button>
                 </div>
             </div>
@@ -309,12 +421,12 @@ textarea.auto-grow {
                     <!-- Document Info Card -->
                     <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm space-y-4">
                         <h3 class="font-bold text-slate-800 text-sm uppercase tracking-wide flex items-center">
-                            <i class="fa-solid fa-sliders text-indigo-600 me-2"></i> Bill Settings
+                            <i class="fa-solid fa-sliders text-indigo-600 me-2" aria-hidden="true"></i> Bill Settings
                         </h3>
 
                         <div class="grid grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-xs font-medium text-slate-500 mb-1">Document Type</label>
+                                <label for="doc-type" class="block text-xs font-medium text-slate-500 mb-1">Document Type</label>
                                 <select id="doc-type" onchange="updateDocumentType()" class="w-full px-3 py-2 text-xs font-semibold rounded-lg border border-slate-300 bg-slate-50 focus:ring-2 focus:ring-indigo-500">
                                     <option value="Quotation">Quotation</option>
                                     <option value="Tax Invoice">Tax Invoice</option>
@@ -323,7 +435,7 @@ textarea.auto-grow {
                                 </select>
                             </div>
                             <div>
-                                <label class="block text-xs font-medium text-slate-500 mb-1">Status</label>
+                                <label for="bill-status" class="block text-xs font-medium text-slate-500 mb-1">Status</label>
                                 <select id="bill-status" onchange="renderInvoicePreview()" class="w-full px-3 py-2 text-xs font-semibold rounded-lg border border-slate-300 bg-slate-50 focus:ring-2 focus:ring-indigo-500">
                                     <option value="None">None (Hidden)</option>
                                     <option value="Paid">Paid</option>
@@ -332,11 +444,11 @@ textarea.auto-grow {
                                 </select>
                             </div>
                             <div>
-                                <label class="block text-xs font-medium text-slate-500 mb-1">Bill / Quote No.</label>
+                                <label for="bill-no" class="block text-xs font-medium text-slate-500 mb-1">Bill / Quote No.</label>
                                 <input type="text" id="bill-no" oninput="renderInvoicePreview()" class="w-full px-3 py-2 text-xs font-semibold rounded-lg border border-slate-300">
                             </div>
                             <div>
-                                <label class="block text-xs font-medium text-slate-500 mb-1">Date</label>
+                                <label for="bill-date" class="block text-xs font-medium text-slate-500 mb-1">Date</label>
                                 <input type="date" id="bill-date" onchange="renderInvoicePreview()" class="w-full px-3 py-2 text-xs font-semibold rounded-lg border border-slate-300">
                             </div>
                         </div>
@@ -345,26 +457,26 @@ textarea.auto-grow {
                     <!-- Customer Details Card -->
                     <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm space-y-4">
                         <h3 class="font-bold text-slate-800 text-sm uppercase tracking-wide flex items-center">
-                            <i class="fa-solid fa-user-tag text-indigo-600 me-2"></i> Customer Info (Optional)
+                            <i class="fa-solid fa-user-tag text-indigo-600 me-2" aria-hidden="true"></i> Customer Info (Optional)
                         </h3>
 
                         <div class="space-y-3">
                             <div>
-                                <label class="block text-xs font-medium text-slate-500 mb-1">Customer / Client Name</label>
+                                <label for="cust-name" class="block text-xs font-medium text-slate-500 mb-1">Customer / Client Name</label>
                                 <input type="text" id="cust-name" oninput="renderInvoicePreview()" placeholder="e.g. John Doe / Acme Corp" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300">
                             </div>
                             <div class="grid grid-cols-2 gap-3">
                                 <div>
-                                    <label class="block text-xs font-medium text-slate-500 mb-1">Phone Number</label>
+                                    <label for="cust-phone" class="block text-xs font-medium text-slate-500 mb-1">Phone Number</label>
                                     <input type="tel" id="cust-phone" oninput="renderInvoicePreview()" placeholder="+91 9876543210" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300">
                                 </div>
                                 <div>
-                                    <label class="block text-xs font-medium text-slate-500 mb-1">GSTIN (Optional)</label>
+                                    <label for="cust-gst" class="block text-xs font-medium text-slate-500 mb-1">GSTIN (Optional)</label>
                                     <input type="text" id="cust-gst" oninput="renderInvoicePreview()" placeholder="GST Number" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 uppercase">
                                 </div>
                             </div>
                             <div>
-                                <label class="block text-xs font-medium text-slate-500 mb-1">Address</label>
+                                <label for="cust-address" class="block text-xs font-medium text-slate-500 mb-1">Address</label>
                                 <textarea id="cust-address" oninput="renderInvoicePreview()" rows="2" placeholder="Client delivery address" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300"></textarea>
                             </div>
                         </div>
@@ -374,7 +486,7 @@ textarea.auto-grow {
                     <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm space-y-4">
                         <div class="flex items-center justify-between">
                             <h3 class="font-bold text-slate-800 text-sm uppercase tracking-wide flex items-center">
-                                <i class="fa-solid fa-calculator text-indigo-600 me-2"></i> Measurement Columns & Rates
+                                <i class="fa-solid fa-calculator text-indigo-600 me-2" aria-hidden="true"></i> Measurement Columns & Rates
                             </h3>
                             <button onclick="openColumnModal()" class="text-xs bg-indigo-50 text-indigo-600 hover:bg-indigo-100 font-semibold px-2.5 py-1 rounded-lg transition">
                                 + Custom
@@ -392,20 +504,20 @@ textarea.auto-grow {
                     <!-- Extra Taxes & Discount Settings -->
                     <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm space-y-4">
                         <h3 class="font-bold text-slate-800 text-sm uppercase tracking-wide flex items-center">
-                            <i class="fa-solid fa-percent text-indigo-600 me-2"></i> Taxes, Discounts & Fees
+                            <i class="fa-solid fa-percent text-indigo-600 me-2" aria-hidden="true"></i> Taxes, Discounts & Fees
                         </h3>
 
                         <div class="grid grid-cols-3 gap-3">
                             <div>
-                                <label class="block text-xs font-medium text-slate-500 mb-1">GST Rate (%)</label>
+                                <label for="tax-rate" class="block text-xs font-medium text-slate-500 mb-1">GST Rate (%)</label>
                                 <input type="number" id="tax-rate" value="0" min="0" step="0.1" oninput="calculateAndUpdateTotals()" class="w-full px-3 py-2 text-xs font-semibold rounded-lg border border-slate-300">
                             </div>
                             <div>
-                                <label class="block text-xs font-medium text-slate-500 mb-1">Discount (%)</label>
+                                <label for="discount-rate" class="block text-xs font-medium text-slate-500 mb-1">Discount (%)</label>
                                 <input type="number" id="discount-rate" value="0" min="0" step="0.1" oninput="calculateAndUpdateTotals()" class="w-full px-3 py-2 text-xs font-semibold rounded-lg border border-slate-300">
                             </div>
                             <div>
-                                <label class="block text-xs font-medium text-slate-500 mb-1">Delivery / Extra (₹)</label>
+                                <label for="extra-fee" class="block text-xs font-medium text-slate-500 mb-1">Delivery / Extra (₹)</label>
                                 <input type="number" id="extra-fee" value="0" min="0" step="1" oninput="calculateAndUpdateTotals()" class="w-full px-3 py-2 text-xs font-semibold rounded-lg border border-slate-300">
                             </div>
                         </div>
@@ -420,7 +532,9 @@ textarea.auto-grow {
                         <span class="text-xs text-indigo-600 font-medium">Auto-Updates in real time</span>
                     </div>
 
-                    <!-- Printable A4 Invoice Container -->
+                    <!-- Printable A4 Invoice Container.
+                         Preview text uses <p>/<div>, not headings, so placeholder text
+                         like "YOUR COMPANY NAME" never appears in the page's heading outline. -->
                     <div id="invoice-preview-container" class="invoice-sheet p-8 md:p-12 text-slate-800 text-xs border border-slate-200 rounded-xl relative overflow-hidden flex flex-col justify-between">
                         
                         <!-- Invoice Header -->
@@ -428,9 +542,9 @@ textarea.auto-grow {
                             <div class="flex justify-between items-start border-b border-slate-200 pb-6 mb-6">
                                 <div>
                                     <div id="prev-company-logo" class="mb-3 hidden">
-                                        <img id="prev-logo-img" src="" class="h-12 object-contain" alt="Logo">
+                                        <img id="prev-logo-img" class="h-12 object-contain" alt="Company logo">
                                     </div>
-                                    <h2 id="prev-company-name" class="text-xl font-bold text-slate-900 tracking-tight">YOUR COMPANY NAME</h2>
+                                    <p id="prev-company-name" class="text-xl font-bold text-slate-900 tracking-tight">YOUR COMPANY NAME</p>
                                     <p id="prev-company-owner" class="text-slate-600 font-medium mt-0.5"></p>
                                     <p id="prev-company-address" class="text-slate-500 mt-1 whitespace-pre-line leading-relaxed max-w-xs"></p>
                                     <p id="prev-company-phone" class="text-slate-500 mt-1"></p>
@@ -439,7 +553,7 @@ textarea.auto-grow {
                                 </div>
 
                                 <div class="text-right">
-                                    <h2 id="prev-doc-title" class="text-2xl font-extrabold text-indigo-600 uppercase tracking-wider">QUOTATION</h2>
+                                    <p id="prev-doc-title" class="text-2xl font-extrabold text-indigo-600 uppercase tracking-wider">QUOTATION</p>
                                     <p id="prev-doc-no" class="text-slate-700 font-semibold mt-1">#QTN-2026-001</p>
                                     <p id="prev-doc-date" class="text-slate-500 mt-0.5">Date: Sep 21, 2026</p>
 
@@ -466,19 +580,19 @@ textarea.auto-grow {
                                 </div>
                             </div>
 
-                            <!-- Editable Live Billing Table -->
-                           <!-- Editable Live Billing Tables (one or more) -->
-<div id="tables-container" class="space-y-8 mb-6">
-    <!-- Each table block is injected here by JS -->
-</div>
+                            <!-- Editable Live Billing Tables (one or more) -->
+                            <div id="tables-container" class="space-y-8 mb-6">
+                                <!-- Each table block is injected here by JS -->
+                            </div>
 
-<!-- Add New Table Button -->
-<div class="no-print mb-6">
-    <button onclick="addNewTable()" class="w-full py-2.5 border-2 border-dashed border-slate-300 hover:border-slate-500 text-slate-600 hover:bg-slate-50 rounded-xl font-semibold transition flex items-center justify-center space-x-2">
-        <i class="fa-solid fa-table"></i>
-        <span>Add New Table</span>
-    </button>
-</div>
+                            <!-- Add New Table Button -->
+                            <div class="no-print mb-6">
+                                <button onclick="addNewTable()" class="w-full py-2.5 border-2 border-dashed border-slate-300 hover:border-slate-500 text-slate-600 hover:bg-slate-50 rounded-xl font-semibold transition flex items-center justify-center space-x-2">
+                                    <i class="fa-solid fa-table" aria-hidden="true"></i>
+                                    <span>Add New Table</span>
+                                </button>
+                            </div>
+
                             <!-- Summary & Grand Total Section -->
                             <div class="flex justify-end mb-8">
                                 <div class="w-full sm:w-64 space-y-2 text-xs">
@@ -509,9 +623,9 @@ textarea.auto-grow {
                         <!-- Footer Section (Terms, Signature, QR) -->
                         <div class="border-t border-slate-200 pt-6 mt-auto">
                             <p class="text-[11px] text-slate-700 mb-4">
-    <span class="font-bold">Amount in words:</span>
-    <span id="prev-amount-words">--</span>
-</p>
+                                <span class="font-bold">Amount in words:</span>
+                                <span id="prev-amount-words">--</span>
+                            </p>
                             <div class="flex justify-between items-end">
                                 <div>
                                     <p class="font-bold text-slate-700 text-[11px] mb-1">Terms & Conditions:</p>
@@ -523,7 +637,7 @@ textarea.auto-grow {
 
                                 <div class="text-center">
                                     <div id="prev-sign-container" class="h-10 mb-1 flex items-center justify-center hidden">
-                                        <img id="prev-sign-img" src="" class="h-full object-contain" alt="Signature">
+                                        <img id="prev-sign-img" class="h-full object-contain" alt="Authorized signature">
                                     </div>
                                     <div class="w-32 border-b border-slate-400 mb-1"></div>
                                     <p class="text-[10px] font-bold text-slate-700">Authorized Signatory</p>
@@ -536,6 +650,95 @@ textarea.auto-grow {
                 </div>
 
             </div>
+
+            <!-- ===== Crawlable product content: features, how it works, FAQ =====
+                 Plain HTML (not injected by JS), so search engines see it on first fetch.
+                 Marked no-print and outside the invoice, so it never reaches the PDF. -->
+            <article id="about-billcraft" class="no-print mt-14 border-t border-slate-200 pt-10 space-y-12">
+
+                <section aria-labelledby="features-heading">
+                    <h2 id="features-heading" class="text-xl md:text-2xl font-bold text-slate-900">Everything you need to send a professional quotation</h2>
+                    <p class="text-slate-500 text-sm mt-1.5 max-w-3xl">BillCraft is built for contractors, interior designers, fabricators, painters, traders and small businesses who quote by area, volume, quantity or the hour.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6">
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200/80">
+                            <h3 class="font-semibold text-slate-900 text-sm flex items-center"><i class="fa-solid fa-ruler-combined text-indigo-600 me-2" aria-hidden="true"></i>Bill by sq.ft, litre or any unit</h3>
+                            <p class="text-xs text-slate-500 mt-2 leading-relaxed">Turn on square feet, cubic feet, litres or quantity columns, or add your own unit such as kg or hours. Each row is priced as measurement × rate, and you can override any cost.</p>
+                        </div>
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200/80">
+                            <h3 class="font-semibold text-slate-900 text-sm flex items-center"><i class="fa-solid fa-receipt text-indigo-600 me-2" aria-hidden="true"></i>GST invoices and estimates</h3>
+                            <p class="text-xs text-slate-500 mt-2 leading-relaxed">Switch between quotation, estimate, bill and tax invoice. Add your GSTIN and the customer's, apply GST, a discount and delivery charges, and get the amount in words automatically.</p>
+                        </div>
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200/80">
+                            <h3 class="font-semibold text-slate-900 text-sm flex items-center"><i class="fa-solid fa-file-pdf text-indigo-600 me-2" aria-hidden="true"></i>PDF without watermark</h3>
+                            <p class="text-xs text-slate-500 mt-2 leading-relaxed">Download a clean A4 PDF with your logo, signature, UPI ID and bank details. No branding added, no paid upgrade needed.</p>
+                        </div>
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200/80">
+                            <h3 class="font-semibold text-slate-900 text-sm flex items-center"><i class="fa-brands fa-whatsapp text-indigo-600 me-2" aria-hidden="true"></i>Share on WhatsApp</h3>
+                            <p class="text-xs text-slate-500 mt-2 leading-relaxed">Send the quotation PDF straight to your customer from your phone, with the total already written in the message.</p>
+                        </div>
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200/80">
+                            <h3 class="font-semibold text-slate-900 text-sm flex items-center"><i class="fa-solid fa-table-list text-indigo-600 me-2" aria-hidden="true"></i>Multiple tables per bill</h3>
+                            <p class="text-xs text-slate-500 mt-2 leading-relaxed">Split a job into sections such as kitchen, bedroom or materials and labour, each with its own subtotal, all rolling into one grand total.</p>
+                        </div>
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200/80">
+                            <h3 class="font-semibold text-slate-900 text-sm flex items-center"><i class="fa-solid fa-lock text-indigo-600 me-2" aria-hidden="true"></i>Private by design</h3>
+                            <p class="text-xs text-slate-500 mt-2 leading-relaxed">No account and no server: your company profile and saved bills stay in your browser on your own device. Edit, duplicate or reprint any past bill.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section aria-labelledby="how-heading">
+                    <h2 id="how-heading" class="text-xl md:text-2xl font-bold text-slate-900">How to make a quotation in 3 steps</h2>
+                    <ol class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6 list-none">
+                        <li class="bg-white p-5 rounded-2xl border border-slate-200/80">
+                            <span class="text-xs font-bold text-indigo-600">Step 1</span>
+                            <h3 class="font-semibold text-slate-900 text-sm mt-1">Add your business details</h3>
+                            <p class="text-xs text-slate-500 mt-2 leading-relaxed">Enter your company name, GSTIN, address, payment info, logo and signature once under My Company Details.</p>
+                        </li>
+                        <li class="bg-white p-5 rounded-2xl border border-slate-200/80">
+                            <span class="text-xs font-bold text-indigo-600">Step 2</span>
+                            <h3 class="font-semibold text-slate-900 text-sm mt-1">Fill in items and rates</h3>
+                            <p class="text-xs text-slate-500 mt-2 leading-relaxed">Pick your measurement columns, set rates, and type items straight into the live preview. Totals, GST and discount update as you type.</p>
+                        </li>
+                        <li class="bg-white p-5 rounded-2xl border border-slate-200/80">
+                            <span class="text-xs font-bold text-indigo-600">Step 3</span>
+                            <h3 class="font-semibold text-slate-900 text-sm mt-1">Download or share</h3>
+                            <p class="text-xs text-slate-500 mt-2 leading-relaxed">Download the PDF or share it on WhatsApp. Every bill is saved to your history so you can edit or reuse it later.</p>
+                        </li>
+                    </ol>
+                </section>
+
+                <!-- Keep this text in sync with the FAQPage JSON-LD in <head> -->
+                <section aria-labelledby="faq-heading" class="max-w-3xl">
+                    <h2 id="faq-heading" class="text-xl md:text-2xl font-bold text-slate-900">Frequently asked questions</h2>
+                    <div class="mt-6 space-y-3">
+                        <details class="faq bg-white rounded-2xl border border-slate-200/80 p-5">
+                            <summary class="flex justify-between items-center cursor-pointer list-none"><h3 class="font-semibold text-slate-900 text-sm">Is BillCraft free to use?</h3><i class="faq-chevron fa-solid fa-chevron-down text-slate-400 text-xs transition" aria-hidden="true"></i></summary>
+                            <p class="text-xs text-slate-500 mt-3 leading-relaxed">Yes. BillCraft is free, needs no sign-up, and the PDFs it creates have no watermark.</p>
+                        </details>
+                        <details class="faq bg-white rounded-2xl border border-slate-200/80 p-5">
+                            <summary class="flex justify-between items-center cursor-pointer list-none"><h3 class="font-semibold text-slate-900 text-sm">Where are my bills and company details stored?</h3><i class="faq-chevron fa-solid fa-chevron-down text-slate-400 text-xs transition" aria-hidden="true"></i></summary>
+                            <p class="text-xs text-slate-500 mt-3 leading-relaxed">Everything is saved in your browser's local storage on the device you are using. Nothing is uploaded to a server. Clearing your browser data removes saved bills, and they do not sync between devices.</p>
+                        </details>
+                        <details class="faq bg-white rounded-2xl border border-slate-200/80 p-5">
+                            <summary class="flex justify-between items-center cursor-pointer list-none"><h3 class="font-semibold text-slate-900 text-sm">Can I make a GST tax invoice?</h3><i class="faq-chevron fa-solid fa-chevron-down text-slate-400 text-xs transition" aria-hidden="true"></i></summary>
+                            <p class="text-xs text-slate-500 mt-3 leading-relaxed">Yes. Choose Tax Invoice as the document type, add your GSTIN in your company profile and the customer's GSTIN on the bill, and enter the GST rate. GST is calculated on the subtotal after any discount.</p>
+                        </details>
+                        <details class="faq bg-white rounded-2xl border border-slate-200/80 p-5">
+                            <summary class="flex justify-between items-center cursor-pointer list-none"><h3 class="font-semibold text-slate-900 text-sm">How do I send a quotation on WhatsApp?</h3><i class="faq-chevron fa-solid fa-chevron-down text-slate-400 text-xs transition" aria-hidden="true"></i></summary>
+                            <p class="text-xs text-slate-500 mt-3 leading-relaxed">Tap the WhatsApp button. On most phones the share sheet opens with the PDF attached. On desktop browsers the PDF downloads and WhatsApp opens with a ready message, so you only need to attach the file.</p>
+                        </details>
+                        <details class="faq bg-white rounded-2xl border border-slate-200/80 p-5">
+                            <summary class="flex justify-between items-center cursor-pointer list-none"><h3 class="font-semibold text-slate-900 text-sm">Can I bill by square feet, litres or my own units?</h3><i class="faq-chevron fa-solid fa-chevron-down text-slate-400 text-xs transition" aria-hidden="true"></i></summary>
+                            <p class="text-xs text-slate-500 mt-3 leading-relaxed">Yes. Turn on square feet, cubic feet, litres or quantity columns, set a rate for each, or add your own custom column such as kg or hours. Each row's cost is calculated as measurement multiplied by rate, and you can override any cost by hand.</p>
+                        </details>
+                    </div>
+                </section>
+
+                <footer class="text-xs text-slate-400 pb-6">
+                    BillCraft · Free quotation and invoice maker for Indian small businesses · Your data never leaves your device.
+                </footer>
+            </article>
         </section>
 
         <!-- TAB 3: SAVED BILLS HISTORY PAGE -->
@@ -549,16 +752,16 @@ textarea.auto-grow {
                 <!-- Search & Filters -->
                 <div class="flex items-center space-x-3 w-full md:w-auto">
                     <div class="relative flex-1 md:w-64">
-                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-slate-400 text-xs"></i>
-                        <input type="text" id="history-search" oninput="filterHistory()" placeholder="Search Bill # or Customer..." class="w-full pl-9 pr-4 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-slate-400 text-xs" aria-hidden="true"></i>
+                        <input type="text" id="history-search" oninput="filterHistory()" aria-label="Search saved bills" placeholder="Search Bill # or Customer..." class="w-full pl-9 pr-4 py-2 text-xs rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500">
                     </div>
                 </div>
             </div>
 
             <!-- History Table Card -->
             <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
-               <div class="overflow-hidden">
-    <table class="w-full text-left border-collapse" style="table-layout: fixed; max-width: 100%;">
+                <div class="overflow-hidden">
+                    <table class="w-full text-left border-collapse" style="table-layout: fixed; max-width: 100%;">
                         <thead>
                             <tr class="bg-slate-50 border-b border-slate-200 text-slate-500 text-xs uppercase font-semibold">
                                 <th class="p-4">Date</th>
@@ -579,7 +782,7 @@ textarea.auto-grow {
                 <!-- Empty State -->
                 <div id="history-empty" class="p-12 text-center hidden">
                     <div class="w-16 h-16 bg-slate-100 text-slate-400 rounded-full flex items-center justify-center mx-auto mb-3 text-2xl">
-                        <i class="fa-solid fa-folder-open"></i>
+                        <i class="fa-solid fa-folder-open" aria-hidden="true"></i>
                     </div>
                     <h3 class="font-bold text-slate-700">No Saved Bills Found</h3>
                     <p class="text-xs text-slate-500 mt-1">Create your first invoice or quotation to see it listed here.</p>
@@ -590,25 +793,25 @@ textarea.auto-grow {
     </main>
 
     <!-- Custom Column Add Modal -->
-    <div id="column-modal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center hidden p-4">
+    <div id="column-modal" role="dialog" aria-modal="true" aria-labelledby="column-modal-title" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center hidden p-4">
         <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl p-6 border border-slate-100 space-y-4">
             <div class="flex justify-between items-center">
-                <h3 class="font-bold text-slate-900 text-base">Add New Custom Column</h3>
-                <button onclick="closeColumnModal()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+                <h3 id="column-modal-title" class="font-bold text-slate-900 text-base">Add New Custom Column</h3>
+                <button onclick="closeColumnModal()" aria-label="Close" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg" aria-hidden="true"></i></button>
             </div>
 
             <div>
-                <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Column Header Title</label>
+                <label for="modal-col-name" class="block text-xs font-semibold uppercase text-slate-600 mb-1">Column Header Title</label>
                 <input type="text" id="modal-col-name" placeholder="e.g. Volume, Weight, Hours" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300">
             </div>
 
             <div>
-                <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Unit Tag / Symbol</label>
+                <label for="modal-col-unit" class="block text-xs font-semibold uppercase text-slate-600 mb-1">Unit Tag / Symbol</label>
                 <input type="text" id="modal-col-unit" placeholder="e.g. cu.ft, kg, hrs" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300">
             </div>
 
             <div>
-                <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Default Unit Rate (₹)</label>
+                <label for="modal-col-rate" class="block text-xs font-semibold uppercase text-slate-600 mb-1">Default Unit Rate (₹)</label>
                 <input type="number" id="modal-col-rate" value="0" min="0" step="0.1" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300">
             </div>
 
@@ -637,43 +840,44 @@ textarea.auto-grow {
                 margin:       0,
                 filename:     `${billNo}.pdf`,
                 image:        { type: 'jpeg', quality: 1 },
-                     html2canvas: {
-    scale: 3,
-    useCORS: true,
-    scrollX: 0,
-    scrollY: 0,
-    windowWidth: document.documentElement.scrollWidth,
-    ignoreElements: (el) => el.classList && el.classList.contains('no-print'),
-    onclone: (doc) => {
-        doc.querySelectorAll('#invoice-preview-container textarea, #invoice-preview-container input').forEach(el => {
-            const div = doc.createElement('div');
-            div.textContent = el.value;
-            div.className = el.className;
-            div.style.cssText = 'white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;width:100%;height:auto;min-height:1em;';
-            el.parentNode.replaceChild(div, el);
-        });
-    }
-},
-            jsPDF:        { unit: 'in', format: 'a4', orientation: 'portrait' },
-                       pagebreak:    { mode: ['css', 'legacy'], avoid: 'tr' }
+                html2canvas: {
+                    scale: 3,
+                    useCORS: true,
+                    scrollX: 0,
+                    scrollY: 0,
+                    windowWidth: document.documentElement.scrollWidth,
+                    ignoreElements: (el) => el.classList && el.classList.contains('no-print'),
+                    onclone: (doc) => {
+                        doc.querySelectorAll('#invoice-preview-container textarea, #invoice-preview-container input').forEach(el => {
+                            const div = doc.createElement('div');
+                            div.textContent = el.value;
+                            div.className = el.className;
+                            div.style.cssText = 'white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;width:100%;height:auto;min-height:1em;';
+                            el.parentNode.replaceChild(div, el);
+                        });
+                    }
+                },
+                jsPDF:        { unit: 'in', format: 'a4', orientation: 'portrait' },
+                pagebreak:    { mode: ['css', 'legacy'], avoid: 'tr' }
             };
         }
 
-            let state = {
+        let state = {
             columns: [],
             tables: [],   // each table = { id, name, items: [] }
             currentBillId: null,
             company: {}
-            };
+        };
+
         function escapeHtml(str) {
-    return String(str ?? '').replace(/[&<>"']/g, m => ({
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        '"': '&quot;',
-        "'": '&#39;'
-    }[m]));
-}
+            return String(str ?? '').replace(/[&<>"']/g, m => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            }[m]));
+        }
 
         window.onload = function() {
             loadCompanyProfile();
@@ -686,6 +890,7 @@ textarea.auto-grow {
         function toggleMobileNav() {
             const nav = document.getElementById('sidebar-nav');
             nav.classList.toggle('hidden');
+            document.getElementById('mobile-menu-btn').setAttribute('aria-expanded', String(!nav.classList.contains('hidden')));
         }
 
         // Tab Switcher Logic
@@ -705,7 +910,10 @@ textarea.auto-grow {
             // Close mobile menu after click
             if (window.innerWidth < 768) {
                 document.getElementById('sidebar-nav').classList.add('hidden');
+                document.getElementById('mobile-menu-btn').setAttribute('aria-expanded', 'false');
             }
+
+            if (tabName === 'billing') resizeAllTextareas();
         }
 
         function showToast(msg, isError = false) {
@@ -758,17 +966,22 @@ textarea.auto-grow {
                 address: document.getElementById('comp-address').value,
                 upi: document.getElementById('comp-upi').value,
                 bank: document.getElementById('comp-bank').value,
-                logo: document.getElementById('comp-logo').value,
-                sign: document.getElementById('comp-sign').value
+                logo: document.getElementById('comp-logo').value.trim(),
+                sign: document.getElementById('comp-sign').value.trim()
             };
 
-            localStorage.setItem('billcraft_company', JSON.stringify(state.company));
-            showToast("Company profile saved successfully!");
+            try {
+                localStorage.setItem('billcraft_company', JSON.stringify(state.company));
+                showToast("Company profile saved successfully!");
+            } catch (err) {
+                // Uploaded images live in localStorage (about 5 MB per site)
+                showToast("Couldn't save: the logo or signature image is too large. Try a smaller image.", true);
+            }
             renderInvoicePreview();
         }
 
         function previewImage(inputId, imgId) {
-            const url = document.getElementById(inputId).value;
+            const url = document.getElementById(inputId).value.trim();
             const img = document.getElementById(imgId);
             const placeholder = document.getElementById(inputId === 'comp-logo' ? 'logo-placeholder' : 'sign-placeholder');
 
@@ -777,9 +990,48 @@ textarea.auto-grow {
                 img.classList.remove('hidden');
                 if (placeholder) placeholder.classList.add('hidden');
             } else {
+                img.removeAttribute('src');
                 img.classList.add('hidden');
                 if (placeholder) placeholder.classList.remove('hidden');
             }
+        }
+
+        // Direct image upload: shrinks the picture to max 600px and stores it as a
+        // data URL. Bonus: data URLs have no CORS issues, so they always appear in the PDF.
+        function uploadImage(fileInput, targetId, previewId) {
+            const file = fileInput.files && fileInput.files[0];
+            fileInput.value = '';
+            if (!file) return;
+            if (!file.type.startsWith('image/')) {
+                showToast("Please choose an image file", true);
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = () => {
+                const img = new Image();
+                img.onload = () => {
+                    const max = 600;
+                    const w = img.naturalWidth || img.width || max;
+                    const h = img.naturalHeight || img.height || max;
+                    const scale = Math.min(1, max / Math.max(w, h));
+                    const canvas = document.createElement('canvas');
+                    canvas.width = Math.max(1, Math.round(w * scale));
+                    canvas.height = Math.max(1, Math.round(h * scale));
+                    canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+                    document.getElementById(targetId).value = canvas.toDataURL('image/png');
+                    previewImage(targetId, previewId);
+                    showToast("Image ready. Click Save Business Profile to keep it.");
+                };
+                img.onerror = () => showToast("Couldn't read that image", true);
+                img.src = reader.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearImage(targetId, previewId) {
+            document.getElementById(targetId).value = '';
+            previewImage(targetId, previewId);
         }
 
         function loadColumnSettings() {
@@ -800,15 +1052,15 @@ textarea.auto-grow {
                 const div = document.createElement('div');
                 div.className = "flex items-center justify-between p-2.5 bg-slate-50 rounded-xl border border-slate-200 text-xs";
                 div.innerHTML = `
-                    <div class="flex items-center space-x-2">
+                    <label class="flex items-center space-x-2 cursor-pointer">
                         <input type="checkbox" ${col.active ? 'checked' : ''} onchange="toggleColumn('${col.id}')" class="rounded text-indigo-600 focus:ring-indigo-500 h-4 w-4">
-                        <span class="font-semibold text-slate-700">${col.name} <span class="text-slate-400 font-normal">(${col.unit})</span></span>
-                    </div>
+                        <span class="font-semibold text-slate-700">${escapeHtml(col.name)} <span class="text-slate-400 font-normal">(${escapeHtml(col.unit)})</span></span>
+                    </label>
                     
                     <div class="flex items-center space-x-2">
                         <span class="text-slate-400">Rate: ₹</span>
-                        <input type="number" value="${col.rate}" min="0" step="0.1" onchange="updateColumnRate('${col.id}', this.value)" class="w-16 px-2 py-1 rounded border border-slate-300 font-semibold text-right">
-                        ${!DEFAULT_COLUMNS.some(d => d.id === col.id) ? `<button onclick="deleteCustomColumn('${col.id}')" class="text-rose-500 hover:text-rose-700 ml-1"><i class="fa-solid fa-trash-can"></i></button>` : ''}
+                        <input type="number" value="${col.rate}" min="0" step="0.1" aria-label="Rate for ${escapeHtml(col.name)}" onchange="updateColumnRate('${col.id}', this.value)" class="w-16 px-2 py-1 rounded border border-slate-300 font-semibold text-right">
+                        ${!DEFAULT_COLUMNS.some(d => d.id === col.id) ? `<button onclick="deleteCustomColumn('${col.id}')" aria-label="Delete column ${escapeHtml(col.name)}" class="text-rose-500 hover:text-rose-700 ml-1"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button>` : ''}
                     </div>
                 `;
                 container.appendChild(div);
@@ -836,6 +1088,7 @@ textarea.auto-grow {
 
         function openColumnModal() {
             document.getElementById('column-modal').classList.remove('hidden');
+            document.getElementById('modal-col-name').focus();
         }
 
         function closeColumnModal() {
@@ -874,60 +1127,34 @@ textarea.auto-grow {
             showToast("Column removed");
         }
 
+        // (The original file defined initDefaultBill twice; one copy is kept.)
         function initDefaultBill() {
-    state.currentBillId = null;
-    document.getElementById('editor-title').innerText = "New Invoice";
-    document.getElementById('bill-no').value = "QTN-" + Math.floor(100000 + Math.random() * 900000);
-    document.getElementById('bill-date').value = new Date().toISOString().split('T')[0];
-    document.getElementById('doc-type').value = "Quotation";
-    document.getElementById('bill-status').value = "None";
+            state.currentBillId = null;
+            document.getElementById('editor-title').innerText = "New Invoice";
+            document.getElementById('bill-no').value = "QTN-" + Math.floor(100000 + Math.random() * 900000);
+            document.getElementById('bill-date').value = new Date().toISOString().split('T')[0];
+            document.getElementById('doc-type').value = "Quotation";
+            document.getElementById('bill-status').value = "None";
 
-    document.getElementById('cust-name').value = "";
-    document.getElementById('cust-phone').value = "";
-    document.getElementById('cust-address').value = "";
-    document.getElementById('cust-gst').value = "";
+            document.getElementById('cust-name').value = "";
+            document.getElementById('cust-phone').value = "";
+            document.getElementById('cust-address').value = "";
+            document.getElementById('cust-gst').value = "";
 
-    state.tables = [
-        {
-            id: Date.now(),
-            name: "Table 1",
-            items: [
-                { id: Date.now(), desc: "Interior Wooden Flooring", values: { sqft: 150 }, manualCost: null },
-                { id: Date.now() + 1, desc: "Architectural Consultation", values: { quantity: 1 }, manualCost: 5000 }
-            ]
+            state.tables = [
+                {
+                    id: Date.now(),
+                    name: "Table 1",
+                    items: [
+                        { id: Date.now(), desc: "Interior Wooden Flooring", values: { sqft: 150 }, manualCost: null },
+                        { id: Date.now() + 1, desc: "Architectural Consultation", values: { quantity: 1 }, manualCost: 5000 }
+                    ]
+                }
+            ];
+
+            updateDocumentType();
+            renderInvoicePreview();
         }
-    ];
-
-    updateDocumentType();
-    renderInvoicePreview();
-}
-    function initDefaultBill() {
-    state.currentBillId = null;
-    document.getElementById('editor-title').innerText = "New Invoice";
-    document.getElementById('bill-no').value = "QTN-" + Math.floor(100000 + Math.random() * 900000);
-    document.getElementById('bill-date').value = new Date().toISOString().split('T')[0];
-    document.getElementById('doc-type').value = "Quotation";
-    document.getElementById('bill-status').value = "None";
-
-    document.getElementById('cust-name').value = "";
-    document.getElementById('cust-phone').value = "";
-    document.getElementById('cust-address').value = "";
-    document.getElementById('cust-gst').value = "";
-
-    state.tables = [
-        {
-            id: Date.now(),
-            name: "Table 1",
-            items: [
-                { id: Date.now(), desc: "Interior Wooden Flooring", values: { sqft: 150 }, manualCost: null },
-                { id: Date.now() + 1, desc: "Architectural Consultation", values: { quantity: 1 }, manualCost: 5000 }
-            ]
-        }
-    ];
-
-    updateDocumentType();
-    renderInvoicePreview();
-}
 
         function updateDocumentType() {
             const type = document.getElementById('doc-type').value;
@@ -936,69 +1163,71 @@ textarea.auto-grow {
         }
 
         function addNewRow(tableIndex) {
-    state.tables[tableIndex].items.push({ id: Date.now(), desc: "", values: {}, manualCost: null });
-    renderInvoicePreview();
-}
+            state.tables[tableIndex].items.push({ id: Date.now(), desc: "", values: {}, manualCost: null });
+            renderInvoicePreview();
+        }
 
-function deleteRow(tableIndex, itemIndex) {
-    const table = state.tables[tableIndex];
-    if (table.items.length <= 1) {
-        showToast("Each table needs at least one row item", true);
-        return;
-    }
-    table.items.splice(itemIndex, 1);
-    renderInvoicePreview();
-}
+        function deleteRow(tableIndex, itemIndex) {
+            const table = state.tables[tableIndex];
+            if (table.items.length <= 1) {
+                showToast("Each table needs at least one row item", true);
+                return;
+            }
+            table.items.splice(itemIndex, 1);
+            renderInvoicePreview();
+        }
 
-function addNewTable() {
-    state.tables.push({
-        id: Date.now(),
-        name: "Table " + (state.tables.length + 1),
-        items: [{ id: Date.now(), desc: "", values: {}, manualCost: null }]
-    });
-    renderInvoicePreview();
-    showToast("New table added");
-}
+        function addNewTable() {
+            state.tables.push({
+                id: Date.now(),
+                name: "Table " + (state.tables.length + 1),
+                items: [{ id: Date.now(), desc: "", values: {}, manualCost: null }]
+            });
+            renderInvoicePreview();
+            showToast("New table added");
+        }
 
-function deleteTable(tableIndex) {
-    if (state.tables.length <= 1) {
-        showToast("At least one table is required", true);
-        return;
-    }
-    state.tables.splice(tableIndex, 1);
-    renderInvoicePreview();
-    showToast("Table removed");
-}
+        function deleteTable(tableIndex) {
+            if (state.tables.length <= 1) {
+                showToast("At least one table is required", true);
+                return;
+            }
+            state.tables.splice(tableIndex, 1);
+            renderInvoicePreview();
+            showToast("Table removed");
+        }
 
-function updateTableName(tableIndex, newName) {
-    if (newName.trim()) {
-        state.tables[tableIndex].name = newName.trim();
-        renderInvoicePreview();
-    }
-}
+        function updateTableName(tableIndex, newName) {
+            if (newName.trim()) {
+                state.tables[tableIndex].name = newName.trim();
+                renderInvoicePreview();
+            }
+        }
+
         function updateItemDesc(tableIndex, itemIndex, val) {
-    state.tables[tableIndex].items[itemIndex].desc = val;
-}
+            state.tables[tableIndex].items[itemIndex].desc = val;
+        }
 
-function updateItemVal(tableIndex, itemIndex, colId, val) {
-    const item = state.tables[tableIndex].items[itemIndex];
-    item.values[colId] = val;
-    if (item.manualCost === null) {
-        calculateRowCost(item);
-    }
-    renderInvoicePreview();
-}
+        function updateItemVal(tableIndex, itemIndex, colId, val) {
+            const item = state.tables[tableIndex].items[itemIndex];
+            item.values[colId] = val;
+            if (item.manualCost === null) {
+                calculateRowCost(item);
+            }
+            renderInvoicePreview();
+        }
 
-function updateItemCostOverride(tableIndex, itemIndex, val) {
-    const item = state.tables[tableIndex].items[itemIndex];
-    if (val === "" || val === null) {
-        item.manualCost = null;
-        calculateRowCost(item);
-    } else {
-        item.manualCost = parseFloat(val) || 0;
-    }
-    calculateAndUpdateTotals();
-}
+        function updateItemCostOverride(tableIndex, itemIndex, val) {
+            const item = state.tables[tableIndex].items[itemIndex];
+            if (val === "" || val === null) {
+                item.manualCost = null;
+                calculateRowCost(item);
+            } else {
+                item.manualCost = parseFloat(val) || 0;
+            }
+            calculateAndUpdateTotals();
+        }
+
         function calculateRowCost(item) {
             let autoCost = 0;
             const activeCols = state.columns.filter(c => c.active);
@@ -1012,34 +1241,35 @@ function updateItemCostOverride(tableIndex, itemIndex, val) {
         }
 
         function recalculateAllRows() {
-    state.tables.forEach(table => {
-        table.items.forEach(item => {
-            if (item.manualCost === null) {
-                calculateRowCost(item);
-            }
-        });
-    });
-}
-        function autoResize(el) {
-    if (!el.offsetParent) return;          // skip if tab is hidden
-    el.style.height = 'auto';
-    el.style.height = el.scrollHeight + 'px';
-}
-function resizeAllTextareas() {
-    document.querySelectorAll('textarea.auto-grow').forEach(autoResize);
-}
-window.addEventListener('resize', resizeAllTextareas);
+            state.tables.forEach(table => {
+                table.items.forEach(item => {
+                    if (item.manualCost === null) {
+                        calculateRowCost(item);
+                    }
+                });
+            });
+        }
 
-// Missing in your code (header input calls it, currently throws an error)
-function updateColumnName(colId, newName) {
-    const col = state.columns.find(c => c.id === colId);
-    if (col && newName.trim()) {
-        col.name = newName.trim();
-        localStorage.setItem('billcraft_columns', JSON.stringify(state.columns));
-        renderActiveColumnsList();
-        renderInvoicePreview();
-    }
-}
+        function autoResize(el) {
+            if (!el.offsetParent) return;          // skip if tab is hidden
+            el.style.height = 'auto';
+            el.style.height = el.scrollHeight + 'px';
+        }
+        function resizeAllTextareas() {
+            document.querySelectorAll('textarea.auto-grow').forEach(autoResize);
+        }
+        window.addEventListener('resize', resizeAllTextareas);
+
+        function updateColumnName(colId, newName) {
+            const col = state.columns.find(c => c.id === colId);
+            if (col && newName.trim()) {
+                col.name = newName.trim();
+                localStorage.setItem('billcraft_columns', JSON.stringify(state.columns));
+                renderActiveColumnsList();
+                renderInvoicePreview();
+            }
+        }
+
         function renderInvoicePreview() {
             // Render Company Info
             document.getElementById('prev-company-name').innerText = state.company.name || "YOUR COMPANY NAME";
@@ -1054,8 +1284,10 @@ function updateColumnName(colId, newName) {
             const logoImg = document.getElementById('prev-logo-img');
             if (state.company.logo) {
                 logoImg.src = state.company.logo;
+                logoImg.alt = (state.company.name ? state.company.name + ' ' : '') + 'logo';
                 document.getElementById('prev-company-logo').classList.remove('hidden');
             } else {
+                logoImg.removeAttribute('src');
                 document.getElementById('prev-company-logo').classList.add('hidden');
             }
 
@@ -1064,6 +1296,7 @@ function updateColumnName(colId, newName) {
                 signImg.src = state.company.sign;
                 document.getElementById('prev-sign-container').classList.remove('hidden');
             } else {
+                signImg.removeAttribute('src');
                 document.getElementById('prev-sign-container').classList.add('hidden');
             }
 
@@ -1095,125 +1328,126 @@ function updateColumnName(colId, newName) {
             document.getElementById('prev-upi-id').innerText = state.company.upi ? `UPI: ${state.company.upi}` : "";
             document.getElementById('prev-bank-info').innerText = state.company.bank || "";
 
-               // Dynamic Tables (with per-table subtotal)
-    const activeCols = state.columns.filter(c => c.active);
-    const container = document.getElementById('tables-container');
-    container.innerHTML = '';
+            // Dynamic Tables (with per-table subtotal)
+            const activeCols = state.columns.filter(c => c.active);
+            const container = document.getElementById('tables-container');
+            container.innerHTML = '';
 
-    state.tables.forEach((table, tIdx) => {
-        let tableSubtotal = 0;
+            state.tables.forEach((table, tIdx) => {
+                let tableSubtotal = 0;
 
-        const rowsHtml = table.items.map((item, iIdx) => {
-            const computedCost = item.manualCost !== null ? item.manualCost : calculateRowCost(item);
-            tableSubtotal += computedCost;
-            return `
-                <tr class="hover:bg-slate-50/50 transition">
-                    <td class="p-2.5 text-center font-semibold text-slate-400">${iIdx + 1}</td>
-                    <td class="p-2.5">
-                        <textarea rows="1" placeholder="Enter item description..." oninput="autoResize(this)" onchange="updateItemDesc(${tIdx}, ${iIdx}, this.value)" class="auto-grow w-full bg-transparent focus:bg-white focus:ring-1 focus:ring-indigo-500 rounded px-1 py-0.5 font-medium text-slate-800 outline-none">${escapeHtml(item.desc || '')}</textarea>
-                    </td>
+                const rowsHtml = table.items.map((item, iIdx) => {
+                    const computedCost = item.manualCost !== null ? item.manualCost : calculateRowCost(item);
+                    tableSubtotal += computedCost;
+                    return `
+                        <tr class="hover:bg-slate-50/50 transition">
+                            <td class="p-2.5 text-center font-semibold text-slate-400">${iIdx + 1}</td>
+                            <td class="p-2.5">
+                                <textarea rows="1" aria-label="Item ${iIdx + 1} description" placeholder="Enter item description..." oninput="autoResize(this)" onchange="updateItemDesc(${tIdx}, ${iIdx}, this.value)" class="auto-grow w-full bg-transparent focus:bg-white focus:ring-1 focus:ring-indigo-500 rounded px-1 py-0.5 font-medium text-slate-800 outline-none">${escapeHtml(item.desc || '')}</textarea>
+                            </td>
+                            ${activeCols.map(c => `
+                                <td class="p-2.5 text-center">
+                                    <textarea rows="1" aria-label="Item ${iIdx + 1} ${escapeHtml(c.name)}" placeholder="0" oninput="autoResize(this)" onchange="updateItemVal(${tIdx}, ${iIdx}, '${c.id}', this.value)" class="auto-grow w-full text-center bg-transparent focus:bg-white focus:ring-1 focus:ring-indigo-500 rounded px-1 py-0.5 outline-none font-medium">${escapeHtml(item.values[c.id] || '')}</textarea>
+                                </td>
+                            `).join('')}
+                            <td class="p-2.5 text-right">
+                                <input type="number" min="0" aria-label="Item ${iIdx + 1} cost" value="${computedCost}" onchange="updateItemCostOverride(${tIdx}, ${iIdx}, this.value)" class="w-full text-right bg-transparent focus:bg-white focus:ring-1 focus:ring-indigo-500 rounded px-1 py-0.5 font-bold text-slate-900 outline-none">
+                            </td>
+                            <td class="p-2.5 text-center no-print">
+                                <button onclick="deleteRow(${tIdx}, ${iIdx})" aria-label="Delete item ${iIdx + 1}" class="text-slate-300 hover:text-rose-500 transition"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+
+                const numCols = activeCols.length;
+                const colWidthPct = numCols > 0 ? (40 / numCols) : 0; // measurement columns share 40% of the table total
+
+                const headCols = `
+                    <th class="p-2.5 text-center" style="width:5%;">S.No</th>
+                    <th class="p-2.5" style="width:35%;">Product / Service Description</th>
                     ${activeCols.map(c => `
-                        <td class="p-2.5 text-center">
-                            <textarea rows="1" placeholder="0" oninput="autoResize(this)" onchange="updateItemVal(${tIdx}, ${iIdx}, '${c.id}', this.value)" class="auto-grow w-full text-center bg-transparent focus:bg-white focus:ring-1 focus:ring-indigo-500 rounded px-1 py-0.5 outline-none font-medium">${escapeHtml(item.values[c.id] || '')}</textarea>
-                        </td>
+                        <th class="p-2.5 text-center" style="width:${colWidthPct}%;">
+                            <input type="text" aria-label="Column name" value="${escapeHtml(c.name)}" onchange="updateColumnName('${c.id}', this.value)" style="letter-spacing:normal;" class="w-full text-center bg-transparent text-white placeholder-slate-300 outline-none focus:bg-white focus:text-slate-800 rounded px-1 font-semibold uppercase text-[11px]">
+                            <span class="text-[10px] text-slate-300">(${escapeHtml(c.unit)})</span>
+                        </th>
                     `).join('')}
-                    <td class="p-2.5 text-right">
-                        <input type="number" min="0" value="${computedCost}" onchange="updateItemCostOverride(${tIdx}, ${iIdx}, this.value)" class="w-full text-right bg-transparent focus:bg-white focus:ring-1 focus:ring-indigo-500 rounded px-1 py-0.5 font-bold text-slate-900 outline-none">
-                    </td>
-                    <td class="p-2.5 text-center no-print">
-                        <button onclick="deleteRow(${tIdx}, ${iIdx})" class="text-slate-300 hover:text-rose-500 transition"><i class="fa-solid fa-xmark"></i></button>
-                    </td>
-                </tr>
-            `;
-        }).join('');
-
-       const numCols = activeCols.length;
-const colWidthPct = numCols > 0 ? (40 / numCols) : 0; // measurement columns share 40% of the table total
-
-const headCols = `
-    <th class="p-2.5 text-center" style="width:5%;">S.No</th>
-    <th class="p-2.5" style="width:35%;">Product / Service Description</th>
-    ${activeCols.map(c => `
-        <th class="p-2.5 text-center" style="width:${colWidthPct}%;">
-            <input type="text" value="${escapeHtml(c.name)}" onchange="updateColumnName('${c.id}', this.value)" style="letter-spacing:normal;" class="w-full text-center bg-transparent text-white placeholder-slate-300 outline-none focus:bg-white focus:text-slate-800 rounded px-1 font-semibold uppercase text-[11px]">
-            <span class="text-[10px] text-slate-300">(${c.unit})</span>
-        </th>
-    `).join('')}
-    <th class="p-2.5 text-right" style="width:15%;">Cost (₹)</th>
-    <th class="p-2.5 no-print" style="width:5%;"></th>
-`;
-        const tableBlock = document.createElement('div');
-        tableBlock.innerHTML = `
-            <div class="flex items-center justify-between mb-2">
-                <input type="text" value="${escapeHtml(table.name)}" onchange="updateTableName(${tIdx}, this.value)" class="font-bold text-slate-700 text-sm bg-transparent outline-none focus:bg-slate-50 rounded px-1 py-0.5">
-                ${state.tables.length > 1 ? `<button onclick="deleteTable(${tIdx})" class="no-print text-xs text-rose-500 hover:text-rose-700 font-semibold"><i class="fa-solid fa-trash-can me-1"></i>Remove Table</button>` : ''}
-            </div>
-           <div class="overflow-hidden">
-    <table class="w-full text-left border-collapse" style="table-layout: fixed; max-width: 100%;">
-                    <thead>
-                        <tr class="bg-slate-800 text-white text-[11px] uppercase tracking-wider">${headCols}</tr>
-                    </thead>
-                    <tbody class="divide-y divide-slate-200">${rowsHtml}</tbody>
-                </table>
-            </div>
-            <div class="no-print mt-3 mb-2">
-                <button onclick="addNewRow(${tIdx})" class="w-full py-2 border-2 border-dashed border-indigo-200 hover:border-indigo-500 text-indigo-600 hover:bg-indigo-50 rounded-xl font-semibold transition flex items-center justify-center space-x-2 text-xs">
-                    <i class="fa-solid fa-plus text-xs"></i>
-                    <span>Add Item to ${escapeHtml(table.name)}</span>
-                </button>
-            </div>
-            <div class="flex justify-end">
-                <div class="w-full sm:w-64 flex justify-between text-xs font-semibold text-slate-600 border-t border-slate-200 pt-2">
-                    <span>Subtotal (${escapeHtml(table.name)}):</span>
-                    <span>₹${tableSubtotal.toFixed(2)}</span>
-                </div>
-            </div>
-        `;
-        container.appendChild(tableBlock);
-    });
+                    <th class="p-2.5 text-right" style="width:15%;">Cost (₹)</th>
+                    <th class="p-2.5 no-print" style="width:5%;"><span class="sr-only">Actions</span></th>
+                `;
+                const tableBlock = document.createElement('div');
+                tableBlock.innerHTML = `
+                    <div class="flex items-center justify-between mb-2">
+                        <input type="text" aria-label="Table name" value="${escapeHtml(table.name)}" onchange="updateTableName(${tIdx}, this.value)" class="font-bold text-slate-700 text-sm bg-transparent outline-none focus:bg-slate-50 rounded px-1 py-0.5">
+                        ${state.tables.length > 1 ? `<button onclick="deleteTable(${tIdx})" class="no-print text-xs text-rose-500 hover:text-rose-700 font-semibold"><i class="fa-solid fa-trash-can me-1" aria-hidden="true"></i>Remove Table</button>` : ''}
+                    </div>
+                    <div class="overflow-hidden">
+                        <table class="w-full text-left border-collapse" style="table-layout: fixed; max-width: 100%;">
+                            <thead>
+                                <tr class="bg-slate-800 text-white text-[11px] uppercase tracking-wider">${headCols}</tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200">${rowsHtml}</tbody>
+                        </table>
+                    </div>
+                    <div class="no-print mt-3 mb-2">
+                        <button onclick="addNewRow(${tIdx})" class="w-full py-2 border-2 border-dashed border-indigo-200 hover:border-indigo-500 text-indigo-600 hover:bg-indigo-50 rounded-xl font-semibold transition flex items-center justify-center space-x-2 text-xs">
+                            <i class="fa-solid fa-plus text-xs" aria-hidden="true"></i>
+                            <span>Add Item to ${escapeHtml(table.name)}</span>
+                        </button>
+                    </div>
+                    <div class="flex justify-end">
+                        <div class="w-full sm:w-64 flex justify-between text-xs font-semibold text-slate-600 border-t border-slate-200 pt-2">
+                            <span>Subtotal (${escapeHtml(table.name)}):</span>
+                            <span>₹${tableSubtotal.toFixed(2)}</span>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(tableBlock);
+            });
             calculateAndUpdateTotals();
-         resizeAllTextareas();
+            resizeAllTextareas();
         }
-        function numberToWordsIN(num) {
-    const a = ['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];
-    const b = ['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
-    const two = n => n < 20 ? a[n] : b[Math.floor(n / 10)] + (n % 10 ? ' ' + a[n % 10] : '');
-    const three = n => {
-        let s = '';
-        if (n >= 100) { s += a[Math.floor(n / 100)] + ' Hundred'; n %= 100; if (n) s += ' '; }
-        if (n) s += two(n);
-        return s;
-    };
-    if (num === 0) return 'Zero';
-    const out = [];
-    const crore = Math.floor(num / 10000000); num %= 10000000;
-    const lakh  = Math.floor(num / 100000);   num %= 100000;
-    const th    = Math.floor(num / 1000);     num %= 1000;
-    if (crore) out.push(three(crore) + ' Crore');
-    if (lakh)  out.push(two(lakh) + ' Lakh');
-    if (th)    out.push(two(th) + ' Thousand');
-    if (num)   out.push(three(num));
-    return out.join(' ');
-}
 
-function amountInWords(total) {
-    const totalPaise = Math.round(total * 100);
-    const rupees = Math.floor(totalPaise / 100);
-    const paise  = totalPaise % 100;
-    let s = 'Rupees ' + numberToWordsIN(rupees);
-    if (paise) s += ' and ' + numberToWordsIN(paise) + ' Paise';
-    return s + ' Only';
-}
+        function numberToWordsIN(num) {
+            const a = ['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];
+            const b = ['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+            const two = n => n < 20 ? a[n] : b[Math.floor(n / 10)] + (n % 10 ? ' ' + a[n % 10] : '');
+            const three = n => {
+                let s = '';
+                if (n >= 100) { s += a[Math.floor(n / 100)] + ' Hundred'; n %= 100; if (n) s += ' '; }
+                if (n) s += two(n);
+                return s;
+            };
+            if (num === 0) return 'Zero';
+            const out = [];
+            const crore = Math.floor(num / 10000000); num %= 10000000;
+            const lakh  = Math.floor(num / 100000);   num %= 100000;
+            const th    = Math.floor(num / 1000);     num %= 1000;
+            if (crore) out.push(three(crore) + ' Crore');
+            if (lakh)  out.push(two(lakh) + ' Lakh');
+            if (th)    out.push(two(th) + ' Thousand');
+            if (num)   out.push(three(num));
+            return out.join(' ');
+        }
+
+        function amountInWords(total) {
+            const totalPaise = Math.round(total * 100);
+            const rupees = Math.floor(totalPaise / 100);
+            const paise  = totalPaise % 100;
+            let s = 'Rupees ' + numberToWordsIN(rupees);
+            if (paise) s += ' and ' + numberToWordsIN(paise) + ' Paise';
+            return s + ' Only';
+        }
 
         function calculateAndUpdateTotals() {
-    let subtotal = 0;
+            let subtotal = 0;
 
-    state.tables.forEach(table => {
-        table.items.forEach(item => {
-            const cost = item.manualCost !== null ? item.manualCost : calculateRowCost(item);
-            subtotal += cost;
-        });
-    });
+            state.tables.forEach(table => {
+                table.items.forEach(item => {
+                    const cost = item.manualCost !== null ? item.manualCost : calculateRowCost(item);
+                    subtotal += cost;
+                });
+            });
             const taxRate = parseFloat(document.getElementById('tax-rate').value) || 0;
             const discountRate = parseFloat(document.getElementById('discount-rate').value) || 0;
             const extraFee = parseFloat(document.getElementById('extra-fee').value) || 0;
@@ -1253,44 +1487,45 @@ function amountInWords(total) {
 
             document.getElementById('prev-grand-total').innerText = "₹" + grandTotal.toFixed(2);
 
-const wordsEl = document.getElementById('prev-amount-words');
-if (wordsEl) wordsEl.innerText = amountInWords(grandTotal);
+            const wordsEl = document.getElementById('prev-amount-words');
+            if (wordsEl) wordsEl.innerText = amountInWords(grandTotal);
         }
 
         function getBillPayload() {
-    let subtotal = 0;
-    state.tables.forEach(table => {
-        table.items.forEach(item => {
-            subtotal += item.manualCost !== null ? item.manualCost : calculateRowCost(item);
-        });
-    });
+            let subtotal = 0;
+            state.tables.forEach(table => {
+                table.items.forEach(item => {
+                    subtotal += item.manualCost !== null ? item.manualCost : calculateRowCost(item);
+                });
+            });
 
-    const taxRate = parseFloat(document.getElementById('tax-rate').value) || 0;
-    const discountRate = parseFloat(document.getElementById('discount-rate').value) || 0;
-    const extraFee = parseFloat(document.getElementById('extra-fee').value) || 0;
+            const taxRate = parseFloat(document.getElementById('tax-rate').value) || 0;
+            const discountRate = parseFloat(document.getElementById('discount-rate').value) || 0;
+            const extraFee = parseFloat(document.getElementById('extra-fee').value) || 0;
 
-    const discountVal = (subtotal * discountRate) / 100;
-    const taxVal = ((subtotal - discountVal) * taxRate) / 100;
-    const grandTotal = (subtotal - discountVal) + taxVal + extraFee;
+            const discountVal = (subtotal * discountRate) / 100;
+            const taxVal = ((subtotal - discountVal) * taxRate) / 100;
+            const grandTotal = (subtotal - discountVal) + taxVal + extraFee;
 
-    return {
-        id: state.currentBillId || ('bill_' + Date.now()),
-        billNo: document.getElementById('bill-no').value,
-        docType: document.getElementById('doc-type').value,
-        date: document.getElementById('bill-date').value,
-        status: document.getElementById('bill-status').value,
-        customer: {
-            name: document.getElementById('cust-name').value,
-            phone: document.getElementById('cust-phone').value,
-            address: document.getElementById('cust-address').value,
-            gst: document.getElementById('cust-gst').value
-        },
-        tables: state.tables,
-        columns: state.columns,
-        taxRate, discountRate, extraFee,
-        grandTotal
-    };
-}
+            return {
+                id: state.currentBillId || ('bill_' + Date.now()),
+                billNo: document.getElementById('bill-no').value,
+                docType: document.getElementById('doc-type').value,
+                date: document.getElementById('bill-date').value,
+                status: document.getElementById('bill-status').value,
+                customer: {
+                    name: document.getElementById('cust-name').value,
+                    phone: document.getElementById('cust-phone').value,
+                    address: document.getElementById('cust-address').value,
+                    gst: document.getElementById('cust-gst').value
+                },
+                tables: state.tables,
+                columns: state.columns,
+                taxRate, discountRate, extraFee,
+                grandTotal
+            };
+        }
+
         function saveCurrentBill() {
             const bill = getBillPayload();
             let history = JSON.parse(localStorage.getItem('billcraft_history') || '[]');
@@ -1303,75 +1538,78 @@ if (wordsEl) wordsEl.innerText = amountInWords(grandTotal);
             }
 
             state.currentBillId = bill.id;
-            localStorage.setItem('billcraft_history', JSON.stringify(history));
-            showToast("Bill saved to local history!");
+            try {
+                localStorage.setItem('billcraft_history', JSON.stringify(history));
+                showToast("Bill saved to local history!");
+            } catch (err) {
+                showToast("Browser storage is full. Delete some old bills and try again.", true);
+            }
             renderHistoryTable();
         }
 
         // Generates the PDF. Pass returnBlob=true to get the PDF back as a Blob
         // (used for WhatsApp file sharing) instead of triggering a direct download.
-        //
-        // On screen, the invoice sheet has a fixed min-height of a full A4 page
-        // (297mm) so it looks like a sheet of paper even when there are only a
-        // couple of rows. Capturing that fixed height as-is, then adding page
-        // margins on top, pushes the total past one PDF page and creates a
-        // trailing blank second page. So right before capture we temporarily let
-        // the sheet shrink-wrap to its actual content height - the PDF then uses
-        // exactly one page, and only spills onto more pages if the rows
-        // genuinely don't fit on one.
-      async function generatePDF(returnBlob = false) {
-    saveCurrentBill();
+        // The sheet is temporarily shrink-wrapped to its content so the PDF is
+        // exactly one page tall and has no trailing blank page.
+        async function generatePDF(returnBlob = false) {
+            if (typeof html2pdf === 'undefined') {
+                showToast("PDF tool is still loading. Please try again in a moment.", true);
+                return;
+            }
 
-    const element = document.getElementById('invoice-preview-container');
-    const billNo  = document.getElementById('bill-no').value || 'Bill';
-    const opt     = getPdfOptions(billNo);
+            saveCurrentBill();
 
-    const originalMinHeight = element.style.minHeight;
-    element.style.minHeight = '0';
+            const element = document.getElementById('invoice-preview-container');
+            const billNo  = document.getElementById('bill-no').value || 'Bill';
+            const opt     = getPdfOptions(billNo);
 
-    // 1. Swap inputs/textareas for plain wrapping text in the live invoice
-    element.querySelectorAll('textarea, input').forEach(el => {
-        const div = document.createElement('div');
-        div.textContent = el.value;
-        div.className = el.className.replace('auto-grow', '');
-        div.style.cssText = 'white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;width:100%;height:auto;min-height:1em;';
-        el.replaceWith(div);
-    });
-    element.querySelectorAll('td, th').forEach(c => {
-        c.style.verticalAlign = 'top';
-    });
-    element.querySelectorAll('table').forEach(t => {
-        t.style.tableLayout = 'fixed';
-        t.style.width = '100%';
-    });
+            const originalMinHeight = element.style.minHeight;
+            element.style.minHeight = '0';
 
-    // let the browser finish layout before measuring
-    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+            // 1. Swap inputs/textareas for plain wrapping text in the live invoice
+            element.querySelectorAll('textarea, input').forEach(el => {
+                const div = document.createElement('div');
+                div.textContent = el.value;
+                div.className = el.className.replace('auto-grow', '');
+                div.style.cssText = 'white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;width:100%;height:auto;min-height:1em;';
+                el.replaceWith(div);
+            });
+            element.querySelectorAll('td, th').forEach(c => {
+                c.style.verticalAlign = 'top';
+            });
+            element.querySelectorAll('table').forEach(t => {
+                t.style.tableLayout = 'fixed';
+                t.style.width = '100%';
+            });
 
-    // 2. One page exactly as tall as the content
-    opt.jsPDF.format = [8.27, (element.scrollHeight / 96) + 0.5];
-    delete opt.pagebreak;
-    opt.html2canvas = {
-        scale: 2,
-        useCORS: true,
-        scrollX: 0,
-        scrollY: 0,
-        windowWidth: document.documentElement.scrollWidth,
-        ignoreElements: (el) => el.classList && el.classList.contains('no-print')
-    };
+            // let the browser finish layout before measuring
+            await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
 
-    try {
-        if (returnBlob) {
-            return await html2pdf().set(opt).from(element).outputPdf('blob');
+            // 2. One page exactly as tall as the content
+            opt.jsPDF.format = [8.27, (element.scrollHeight / 96) + 0.5];
+            delete opt.pagebreak;
+            opt.html2canvas = {
+                scale: 2,
+                useCORS: true,
+                scrollX: 0,
+                scrollY: 0,
+                windowWidth: document.documentElement.scrollWidth,
+                ignoreElements: (el) => el.classList && el.classList.contains('no-print')
+            };
+
+            try {
+                if (returnBlob) {
+                    return await html2pdf().set(opt).from(element).outputPdf('blob');
+                }
+                showToast("Generating PDF download...");
+                return await html2pdf().set(opt).from(element).save();
+            } finally {
+                // 3. Rebuild the editable preview (puts inputs/textareas back)
+                element.style.minHeight = originalMinHeight;
+                renderInvoicePreview();
+            }
         }
-        showToast("Generating PDF download...");
-        return await html2pdf().set(opt).from(element).save();
-    } finally {
-        // 3. Rebuild the editable preview (puts inputs/textareas back)
-        element.style.minHeight = originalMinHeight;
-        renderInvoicePreview();
-    }
-}
+
         async function shareWhatsApp() {
             const custName = document.getElementById('cust-name').value || 'Customer';
             const billNo = document.getElementById('bill-no').value;
@@ -1382,6 +1620,7 @@ if (wordsEl) wordsEl.innerText = amountInWords(grandTotal);
 
             try {
                 const pdfBlob = await generatePDF(true);
+                if (!pdfBlob) return;
                 const total = document.getElementById('prev-grand-total').innerText;
                 const message = `Hello ${custName},\n\nPlease find your ${docType} *#${billNo}* attached.\n*Total Amount:* ${total}\n\nThank you for choosing ${state.company.name || 'us'}!`;
                 const file = new File([pdfBlob], `${billNo}.pdf`, { type: 'application/pdf' });
@@ -1396,8 +1635,7 @@ if (wordsEl) wordsEl.innerText = amountInWords(grandTotal);
                     showToast("Bill shared successfully!");
                 } else {
                     // No file-sharing support (typical on desktop browsers) - download
-                    // the PDF so the user has it, then open WhatsApp with the message
-                    // pre-filled so they just need to attach the downloaded file.
+                    // the PDF, then open WhatsApp with the message pre-filled.
                     const url = URL.createObjectURL(pdfBlob);
                     const a = document.createElement('a');
                     a.href = url;
@@ -1412,7 +1650,7 @@ if (wordsEl) wordsEl.innerText = amountInWords(grandTotal);
                         ? `https://wa.me/${phone}?text=${encodedMessage}`
                         : `https://wa.me/?text=${encodedMessage}`;
 
-                    setTimeout(() => window.open(whatsappUrl, '_blank'), 600);
+                    setTimeout(() => window.open(whatsappUrl, '_blank', 'noopener'), 600);
                     showToast("PDF downloaded - attach it manually in WhatsApp (your browser can't auto-attach files).");
                 }
             } catch (err) {
@@ -1449,16 +1687,16 @@ if (wordsEl) wordsEl.innerText = amountInWords(grandTotal);
                 if (bill.status === 'Pending') statusBadge = `<span class="px-2.5 py-1 bg-amber-100 text-amber-700 font-bold text-[10px] uppercase rounded-full">Pending</span>`;
 
                 tr.innerHTML = `
-                    <td class="p-4 text-xs font-medium text-slate-500">${bill.date}</td>
-                    <td class="p-4 font-bold text-slate-800">#${bill.billNo}</td>
-                    <td class="p-4 text-slate-700 font-medium">${bill.customer.name || 'Cash Customer'}</td>
-                    <td class="p-4 text-xs text-slate-500 font-semibold">${bill.docType}</td>
+                    <td class="p-4 text-xs font-medium text-slate-500">${escapeHtml(bill.date)}</td>
+                    <td class="p-4 font-bold text-slate-800">#${escapeHtml(bill.billNo)}</td>
+                    <td class="p-4 text-slate-700 font-medium">${escapeHtml(bill.customer.name || 'Cash Customer')}</td>
+                    <td class="p-4 text-xs text-slate-500 font-semibold">${escapeHtml(bill.docType)}</td>
                     <td class="p-4 font-bold text-indigo-600">₹${(bill.grandTotal || 0).toFixed(2)}</td>
                     <td class="p-4">${statusBadge}</td>
                     <td class="p-4 text-right space-x-1">
-                        <button onclick="editBill('${bill.id}')" title="Edit Bill" class="p-2 text-slate-500 hover:text-indigo-600 rounded-lg hover:bg-slate-100"><i class="fa-solid fa-pen-to-square"></i></button>
-                        <button onclick="duplicateBill('${bill.id}')" title="Duplicate" class="p-2 text-slate-500 hover:text-indigo-600 rounded-lg hover:bg-slate-100"><i class="fa-solid fa-copy"></i></button>
-                        <button onclick="deleteBill('${bill.id}')" title="Delete" class="p-2 text-slate-500 hover:text-rose-600 rounded-lg hover:bg-slate-100"><i class="fa-solid fa-trash"></i></button>
+                        <button onclick="editBill('${bill.id}')" title="Edit Bill" aria-label="Edit bill ${escapeHtml(bill.billNo)}" class="p-2 text-slate-500 hover:text-indigo-600 rounded-lg hover:bg-slate-100"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i></button>
+                        <button onclick="duplicateBill('${bill.id}')" title="Duplicate" aria-label="Duplicate bill ${escapeHtml(bill.billNo)}" class="p-2 text-slate-500 hover:text-indigo-600 rounded-lg hover:bg-slate-100"><i class="fa-solid fa-copy" aria-hidden="true"></i></button>
+                        <button onclick="deleteBill('${bill.id}')" title="Delete" aria-label="Delete bill ${escapeHtml(bill.billNo)}" class="p-2 text-slate-500 hover:text-rose-600 rounded-lg hover:bg-slate-100"><i class="fa-solid fa-trash" aria-hidden="true"></i></button>
                     </td>
                 `;
                 tbody.appendChild(tr);
@@ -1500,8 +1738,8 @@ if (wordsEl) wordsEl.innerText = amountInWords(grandTotal);
             document.getElementById('extra-fee').value = bill.extraFee || 0;
 
             updateDocumentType();
-            renderInvoicePreview();
             switchTab('billing');
+            renderInvoicePreview();
             showToast(`Loaded invoice #${bill.billNo}`);
         }
 
@@ -1515,6 +1753,7 @@ if (wordsEl) wordsEl.innerText = amountInWords(grandTotal);
             state.currentBillId = null;
             document.getElementById('bill-no').value = "QTN-" + Math.floor(100000 + Math.random() * 900000);
             document.getElementById('editor-title').innerText = "New Duplicate Invoice";
+            renderInvoicePreview();
             showToast("Duplicated invoice with new Bill No.");
         }
 
