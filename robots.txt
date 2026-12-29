@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://quotation-billing-app.vercel.app/sitemap.xml
+Sitemap: https://nithish-03-07.github.io/quotation_billing_app/sitemap.xml
